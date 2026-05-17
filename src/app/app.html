@@ -1,0 +1,53 @@
+<div class="flex h-screen bg-[#1a1a1a] text-[#e5e5e5] overflow-hidden">
+
+  <!-- Sidebar (desktop always visible, mobile as drawer) -->
+  <div class="hidden lg:block flex-shrink-0 h-full">
+    <app-sidebar
+      (newChat)="onNewChat()"
+      (loadConversation)="onLoadConversation($event)"
+      (close)="sidebarOpen = false">
+    </app-sidebar>
+  </div>
+
+  <!-- Mobile Sidebar Drawer -->
+  <div *ngIf="sidebarOpen"
+       class="fixed inset-0 z-40 flex lg:hidden">
+    <div class="flex-shrink-0 h-full z-50">
+      <app-sidebar
+        (newChat)="onNewChat()"
+        (loadConversation)="onLoadConversation($event)"
+        (close)="sidebarOpen = false">
+      </app-sidebar>
+    </div>
+    <!-- Overlay -->
+    <div class="flex-1 bg-black/60 backdrop-blur-sm" (click)="sidebarOpen = false"></div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden flex items-center gap-3 px-4 py-3 border-b border-[#404040] bg-[#262626] flex-shrink-0">
+      <button (click)="toggleSidebar()"
+              class="p-2 text-[#b3b3b3] hover:text-white hover:bg-[#404040] rounded-lg transition-colors">
+        <i class="pi pi-bars"></i>
+      </button>
+      <div class="flex items-center gap-2 text-white font-semibold">
+        <svg class="w-5 h-5 text-[#ff6b35]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+        Claude
+      </div>
+    </header>
+
+    <!-- Views -->
+    <ng-container *ngIf="activeConversationId$ | async; else welcome">
+      <app-chat-container class="flex-1 overflow-hidden flex flex-col"></app-chat-container>
+    </ng-container>
+
+    <ng-template #welcome>
+      <app-welcome-screen class="flex-1 overflow-y-auto flex flex-col"></app-welcome-screen>
+    </ng-template>
+
+  </div>
+</div>

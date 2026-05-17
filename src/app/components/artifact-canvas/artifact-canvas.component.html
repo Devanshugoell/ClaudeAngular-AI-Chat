@@ -1,0 +1,37 @@
+<div class="border border-[#404040] rounded-lg my-3 mx-3 overflow-hidden bg-[#0d0d0d]">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between bg-[#1e1e1e] border-b border-[#404040] px-3 py-2">
+    <span class="text-xs font-medium text-[#b3b3b3] flex items-center gap-1.5">
+      <i class="pi pi-code text-[#808080]" style="font-size: 0.7rem;"></i>
+      {{ title }}
+    </span>
+    <div class="flex items-center gap-1.5">
+      <!-- View HTML -->
+      <button *ngIf="isHtml"
+              (click)="viewHtml()"
+              class="flex items-center gap-1 text-[10px] px-2 py-1 border border-[#4a90e2] text-[#4a90e2] rounded hover:bg-[#4a90e2] hover:text-white transition-colors cursor-pointer">
+        <i class="pi pi-eye" style="font-size: 0.65rem;"></i>
+        View
+      </button>
+      <!-- Copy -->
+      <button (click)="copyCode()"
+              class="flex items-center gap-1 text-[10px] px-2 py-1 border border-[#555] text-[#b3b3b3] rounded hover:bg-[#404040] hover:text-white transition-colors cursor-pointer">
+        <i class="pi pi-copy" style="font-size: 0.65rem;"></i>
+        {{ copyLabel }}
+      </button>
+      <!-- Download -->
+      <button (click)="downloadCode()"
+              class="flex items-center gap-1 text-[10px] px-2 py-1 border border-[#555] text-[#b3b3b3] rounded hover:bg-[#404040] hover:text-white transition-colors cursor-pointer">
+        <i class="pi pi-download" style="font-size: 0.65rem;"></i>
+        Download
+      </button>
+    </div>
+  </div>
+
+  <!-- Code -->
+  <div class="overflow-auto max-h-96 p-3">
+    <pre class="m-0"><code class="text-[#e5e5e5] text-xs leading-relaxed artifact-code">{{ code }}</code></pre>
+  </div>
+
+</div>

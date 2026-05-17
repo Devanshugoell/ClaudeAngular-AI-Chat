@@ -1,0 +1,86 @@
+<div class="w-72 h-full bg-[#262626] border-r border-[#404040] flex flex-col select-none">
+
+  <!-- Header -->
+  <div class="p-4 border-b border-[#404040]">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-2 text-white font-semibold text-lg tracking-tight">
+        <svg class="w-5 h-5 text-[#ff6b35]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+        Claude
+      </div>
+      <button class="lg:hidden p-1.5 text-[#b3b3b3] hover:text-white hover:bg-[#404040] rounded-lg transition-colors"
+              (click)="onClose()">
+        <i class="pi pi-times text-sm"></i>
+      </button>
+    </div>
+
+    <button (click)="onNewChat()"
+            class="flex items-center gap-2 text-[#ff6b35] text-sm py-1.5 px-1 hover:opacity-75 transition-opacity cursor-pointer">
+      <span class="w-5 h-5 bg-[#ff6b35] rounded-full flex items-center justify-center flex-shrink-0">
+        <i class="pi pi-plus text-white" style="font-size: 0.6rem;"></i>
+      </span>
+      New chat
+    </button>
+  </div>
+
+  <!-- Navigation -->
+  <div class="px-4 py-3 border-b border-[#404040] space-y-0.5">
+    <div class="flex items-center gap-3 px-2 py-2 text-[#b3b3b3] text-sm rounded-lg cursor-pointer hover:text-white hover:bg-[#333] transition-all">
+      <i class="pi pi-comments text-sm opacity-70"></i>
+      Chats
+    </div>
+    <div class="flex items-center gap-3 px-2 py-2 text-[#b3b3b3] text-sm rounded-lg cursor-pointer hover:text-white hover:bg-[#333] transition-all">
+      <i class="pi pi-folder text-sm opacity-70"></i>
+      Projects
+    </div>
+    <div class="flex items-center gap-3 px-2 py-2 text-[#b3b3b3] text-sm rounded-lg cursor-pointer hover:text-white hover:bg-[#333] transition-all">
+      <i class="pi pi-star text-sm opacity-70"></i>
+      Artifacts
+    </div>
+  </div>
+
+  <!-- Recent Conversations -->
+  <div class="flex-1 overflow-y-auto px-4 py-3">
+    <p class="text-[10px] text-[#808080] uppercase tracking-widest font-medium mb-2 px-1">Recents</p>
+
+    <ng-container *ngIf="conversations$ | async as conversations">
+      <div *ngIf="conversations.length === 0" class="px-1 py-2">
+        <span class="text-[#555] text-sm italic">No recent conversations</span>
+      </div>
+
+      <ng-container *ngIf="activeConversationId$ | async as activeId">
+        <div *ngFor="let conv of conversations"
+             (click)="onLoadConversation(conv.id)"
+             class="px-2 py-2 my-0.5 text-sm rounded-lg cursor-pointer overflow-hidden text-ellipsis whitespace-nowrap leading-relaxed transition-all"
+             [class.bg-[#333]]="conv.id === activeId"
+             [class.text-white]="conv.id === activeId"
+             [class.text-[#b3b3b3]]="conv.id !== activeId"
+             [class.hover:text-white]="conv.id !== activeId"
+             [class.hover:bg-[#2e2e2e]]="conv.id !== activeId">
+          {{ conv.title }}
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="!(activeConversationId$ | async)">
+        <div *ngFor="let conv of conversations"
+             (click)="onLoadConversation(conv.id)"
+             class="px-2 py-2 my-0.5 text-[#b3b3b3] text-sm rounded-lg cursor-pointer overflow-hidden text-ellipsis whitespace-nowrap leading-relaxed hover:text-white hover:bg-[#2e2e2e] transition-all">
+          {{ conv.title }}
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
+
+  <!-- Footer -->
+  <div class="p-4 border-t border-[#404040]">
+    <div class="flex items-center gap-3 cursor-pointer hover:bg-[#333] px-2 py-2 rounded-lg transition-colors">
+      <div class="w-7 h-7 bg-[#ff6b35] rounded-md flex items-center justify-center text-xs font-bold text-white flex-shrink-0">H</div>
+      <div class="flex-1 min-w-0">
+        <div class="text-white text-sm font-medium">Hassan</div>
+        <div class="text-[#808080] text-xs">Pro plan</div>
+      </div>
+      <i class="pi pi-chevron-down text-[#808080] text-xs"></i>
+    </div>
+  </div>
+</div>
