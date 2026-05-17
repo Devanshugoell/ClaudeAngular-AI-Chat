@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ChatService } from './services/chat.service';
+import { ErrorStateService } from './services/error-state.service';
 
 @Component({
   selector: 'app-root',
@@ -8,14 +9,16 @@ import { ChatService } from './services/chat.service';
   standalone: false,
   styleUrl: './app.css',
 })
-export class App implements OnInit {
+export class App {
+  private readonly chatService = inject(ChatService);
+  private readonly errorStateService = inject(ErrorStateService);
+
   sidebarOpen = false;
-  activeConversationId$!: Observable<string | null>;
+  readonly activeConversationId$: Observable<string | null> = this.chatService.activeConversationId$;
+  readonly latestError = this.errorStateService.latestError;
 
-  constructor(private chatService: ChatService) {}
-
-  ngOnInit(): void {
-    this.activeConversationId$ = this.chatService.activeConversationId$;
+  dismissError(): void {
+    this.errorStateService.clearError();
   }
 
   onNewChat(): void {

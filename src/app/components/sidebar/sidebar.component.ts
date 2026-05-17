@@ -11,7 +11,7 @@ import { ChatService } from '../../services/chat.service';
 export class SidebarComponent implements OnInit {
   @Output() newChat = new EventEmitter<void>();
   @Output() loadConversation = new EventEmitter<string>();
-  @Output() close = new EventEmitter<void>();
+  @Output() closeSidebar = new EventEmitter<void>();
 
   conversations$!: Observable<Conversation[]>;
   activeConversationId$!: Observable<string | null>;
@@ -32,6 +32,6 @@ export class SidebarComponent implements OnInit {
   }
 
   onClose(): void {
-    this.close.emit();
+    this.closeSidebar.emit();
   }
 }

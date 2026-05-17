@@ -1,11 +1,11 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-artifact-canvas',
   templateUrl: './artifact-canvas.component.html',
   standalone: false,
 })
-export class ArtifactCanvasComponent implements OnInit {
+export class ArtifactCanvasComponent {
   @Input() language = 'text';
   @Input() code = '';
 
@@ -16,8 +16,6 @@ export class ArtifactCanvasComponent implements OnInit {
     css: 'css', json: 'json', java: 'java', csharp: 'cs', cpp: 'cpp',
     ruby: 'rb', go: 'go', rust: 'rs', shell: 'sh', bash: 'sh',
   };
-
-  ngOnInit(): void {}
 
   get title(): string {
     return this.language ? `${this.language} code` : 'Code';
