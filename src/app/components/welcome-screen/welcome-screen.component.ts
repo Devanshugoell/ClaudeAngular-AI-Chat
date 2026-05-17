@@ -11,6 +11,7 @@ import { ChatService } from '../../services/chat.service';
 export class WelcomeScreenComponent implements OnInit, OnDestroy {
   inputValue = '';
   isAuthenticating = false;
+  isAuthStatusResolved = false;
   authSuccess = false;
   authError = false;
   isStreaming = false;
@@ -33,6 +34,18 @@ export class WelcomeScreenComponent implements OnInit, OnDestroy {
     this.subs.push(
       this.chatService.isStreaming$.subscribe(v => (this.isStreaming = v))
     );
+    this.resolveInitialAuthState();
+  }
+
+  private async resolveInitialAuthState(): Promise<void> {
+    this.authError = false;
+    try {
+      this.authSuccess = !!localStorage.getItem('puter.auth.token');
+    } catch {
+      this.authSuccess = false;
+    } finally {
+      this.isAuthStatusResolved = true;
+    }
   }
 
   get currentModel(): AiModel {
