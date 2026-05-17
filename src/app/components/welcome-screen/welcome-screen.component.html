@@ -52,10 +52,6 @@
                 style="font-family: inherit;">
       </textarea>
       <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-        <button type="button"
-                class="px-3 py-1.5 text-[#808080] text-xs hover:text-white hover:bg-[#404040] rounded-md transition-colors cursor-pointer">
-          Research
-        </button>
         <button (click)="onSend()"
                 [disabled]="!inputValue.trim() || isStreaming"
                 class="w-9 h-9 bg-[#ff6b35] rounded-lg flex items-center justify-center hover:bg-[#e55a2b] transition-colors disabled:bg-[#404040] disabled:cursor-not-allowed cursor-pointer">
